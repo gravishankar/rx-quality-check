@@ -1,0 +1,27 @@
+{
+ "_comment": "Stage 1 reassessment exemplar overrides (2026-11-14). The original step-2 exemplar was a liquid (oral solution/suspension/syrup/powder for suspension) for 9 drugs, which without an NDC correctly needs route clarification, and a bulk 'drug for further processing' for duloxetine. These are finished prescription ANDA tablets/capsules, route ORAL, original packager, found on openFDA's NDC Directory.",
+ "overrides": {
+  "azithromycin": "68094-799",
+  "alendronate": "65862-328",
+  "ibuprofen": "25000-123",
+  "ondansetron": "83980-017",
+  "levofloxacin": "65841-693",
+  "dicyclomine": "59651-720",
+  "acyclovir": "69117-0018",
+  "promethazine": "10702-003",
+  "dexamethasone": "66993-730",
+  "duloxetine": "25000-609"
+ },
+ "original_exemplar_findings": {
+  "azithromycin": "POWDER, FOR SUSPENSION",
+  "alendronate": "SOLUTION",
+  "ibuprofen": "SUSPENSION",
+  "ondansetron": "SOLUTION",
+  "levofloxacin": "SOLUTION",
+  "dicyclomine": "SOLUTION",
+  "acyclovir": "SUSPENSION",
+  "promethazine": "SYRUP",
+  "dexamethasone": "SOLUTION, CONCENTRATE",
+  "duloxetine": "DRUG FOR FURTHER PROCESSING (bulk) -> UNSUPPORTED:PRODUCT_TYPE_OUT_OF_SCOPE"
+ }
+}

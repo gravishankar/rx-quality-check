@@ -22,17 +22,18 @@ import { liveTransport, loadCassette, saveCassette, type Cassette } from '../lib
 
 const isMain = !!process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
-const RECORD = isMain && process.argv.includes('--record');
-const CASSETTE = (isMain && arg('--cassette')) || 'build/catalog/stage1_cassette.json';
+const RECORD_DEFAULT = isMain && process.argv.includes('--record');
+const CASSETTE_DEFAULT = (isMain && arg('--cassette')) || 'build/catalog/stage1_cassette.json';
+const CATALOG_DEFAULT = (isMain && arg('--catalog')) || 'data/proposals/drug_catalog_0.3.0-proposed.json';
 const NOW = '2026-11-14T12:00:00.000Z';
 
-const catalogJson = JSON.parse(readFileSync('data/proposals/drug_catalog_0.3.0-proposed.json', 'utf8'));
 const policyJson = JSON.parse(readFileSync('data/exclusion_policy.json', 'utf8'));
 const stages = JSON.parse(readFileSync('data/proposals/activation_stages.json', 'utf8')) as { stage: number; rank: number; drug_id: string }[];
+const overrides = (existsSync('data/proposals/stage1_exemplar_overrides.json') ? JSON.parse(readFileSync('data/proposals/stage1_exemplar_overrides.json', 'utf8')).overrides : {}) as Record<string, string>;
 const appCheck = JSON.parse(readFileSync('data/proposals/extended_drug_list_app_check.json', 'utf8')) as { drug_id: string | null; exemplar?: string }[];
 
 /** Record-or-replay: serve recorded answers; fetch (and record) only what is missing, when recording. */
-function cassetteTransport(c: Cassette): HttpTransport & { live: number } {
+function cassetteTransport(c: Cassette, RECORD: boolean): HttpTransport & { live: number } {
   const live = liveTransport();
   const t = {
     live: 0,
@@ -61,6 +62,7 @@ function summarize(s: WorkflowState) {
     category: view.kind === 'RESULT' ? view.view.category : view.kind,
     counts: f ? { confirmed: f.confirmed.length, potential: f.potential.length, unresolved: f.unresolved.length, notApplicable: f.notApplicable.length } : null,
     potentialReasons: f ? [...new Set(f.potential.flatMap((r) => r.reasons))].sort() : [],
+    potentialRecords: f ? f.potential.map((r) => `${r.recallNumber} ${r.reasons.join(',')}`) : [],
     coverageComplete: f?.coverage.complete ?? null,
     searchAdequate: f?.coverage.searchAdequate ?? null,
     queryPlanVersion: f?.coverage.queryPlanVersion ?? null,
@@ -75,7 +77,7 @@ function summarize(s: WorkflowState) {
   };
 }
 
-async function runPath(transport: HttpTransport, entry: { ndc: string; drugName: string; strength: string; form: string }, release: 'IR' | 'ER' | 'DR') {
+async function runPath(catalogJson: unknown, transport: HttpTransport, entry: { ndc: string; drugName: string; strength: string; form: string }, release: 'IR' | 'ER' | 'DR') {
   const app = createRecallCheck({ transport, now: () => NOW, sleep: async () => undefined, catalogJson, policyJson, load: { allowUnapproved: true } });
   let r = await app.scan(manualExtraction({ ...entry, lot: '' }));
   const confirmScreen = r.state.name === 'CONFIRM' ? screenFor(r.state, { now: NOW, persistHistory: false }) : null;
@@ -88,13 +90,17 @@ async function runPath(transport: HttpTransport, entry: { ndc: string; drugName:
   return { ...summarize(r.state), askedRelease, noNdcNotice: confirmScreen?.kind === 'CONFIRM' ? confirmScreen.noNdc : null };
 }
 
-export async function runStage1Reassessment(only?: string[]) {
+export async function runStage1Reassessment(only?: string[], o: { catalog?: string; cassette?: string; record?: boolean } = {}) {
+  const CASSETTE = o.cassette ?? CASSETTE_DEFAULT;
+  const RECORD = o.record ?? RECORD_DEFAULT;
+  const catalogJson = JSON.parse(readFileSync(o.catalog ?? CATALOG_DEFAULT, 'utf8'));
   const cassette: Cassette = existsSync(CASSETTE) ? loadCassette(CASSETTE) : { _fixture: { source: 'openFDA, RxNav and DailyMed, live HTTPS (scripts/catalog/stage1_reassess.ts --record)', capturedAt: new Date().toISOString(), note: 'Stage 1 reassessment, proposed catalog 0.3.0' }, entries: {} };
-  const transport = cassetteTransport(cassette);
+  const transport = cassetteTransport(cassette, RECORD);
   const drugs = new Map((catalogJson.drugs as { id: string; restrictions?: { release_types?: string[] } }[]).map((d) => [d.id, d]));
   const rows = [];
   for (const s of stages.filter((x) => x.stage === 1 && (!only || only.includes(x.drug_id)))) {
-    const product = appCheck.find((a) => a.drug_id === s.drug_id)?.exemplar;
+    const original = appCheck.find((a) => a.drug_id === s.drug_id)?.exemplar;
+    const product = overrides[s.drug_id] ?? original;
     if (!product) { rows.push({ drug_id: s.drug_id, rank: s.rank, error: 'no exemplar' }); continue; }
     const url = `https://api.fda.gov/drug/ndc.json?search=${encodeURIComponent(`product_ndc:"${product}"`)}&limit=1`;
     const res = await transport.get(url);
@@ -104,9 +110,9 @@ export async function runStage1Reassessment(only?: string[]) {
     const strength = (rec.active_ingredients ?? []).map((a) => strengthText(a.strength ?? '')).join('/');
     const release = (drugs.get(s.drug_id)?.restrictions?.release_types?.[0] as 'IR' | 'ER' | 'DR' | undefined) ?? 'IR';
     const label = { drugName: (rec.generic_name ?? '').toUpperCase(), strength, form: (rec.dosage_form ?? '').toUpperCase() };
-    const withNdc = await runPath(transport, { ndc: pkg, ...label }, release);
-    const noNdc = await runPath(transport, { ndc: '', ...label }, release);
-    const row = { drug_id: s.drug_id, rank: s.rank, exemplar: { product_ndc: rec.product_ndc, package_ndc: pkg, labeler: rec.labeler_name, isOriginalPackager: (rec.openfda as { is_original_packager?: boolean[] } | undefined)?.is_original_packager?.[0] ?? null, label }, withNdc, noNdc };
+    const withNdc = await runPath(catalogJson, transport, { ndc: pkg, ...label }, release);
+    const noNdc = await runPath(catalogJson, transport, { ndc: '', ...label }, release);
+    const row = { drug_id: s.drug_id, rank: s.rank, exemplarOverridden: overrides[s.drug_id] ? { from: original, to: product } : null, exemplar: { product_ndc: rec.product_ndc, package_ndc: pkg, labeler: rec.labeler_name, isOriginalPackager: (rec.openfda as { is_original_packager?: boolean[] } | undefined)?.is_original_packager?.[0] ?? null, label }, withNdc, noNdc };
     rows.push(row);
     if (isMain) console.log(`${s.rank} ${s.drug_id} [${rec.product_ndc} ${rec.labeler_name}] NDC: ${withNdc.state}/${withNdc.category} ${JSON.stringify(withNdc.counts)} src=${withNdc.sourceProductStatus} | no-NDC: ${noNdc.state}/${noNdc.category} ${JSON.stringify(noNdc.counts)}`);
     if (RECORD) saveCassette(CASSETTE, cassette);
@@ -117,7 +123,7 @@ export async function runStage1Reassessment(only?: string[]) {
 if (isMain) {
   mkdirSync('build/catalog', { recursive: true });
   const only = arg('--only')?.split(',');
-  const out = await runStage1Reassessment(only);
+  const out = await runStage1Reassessment(only, {});
   writeFileSync('build/catalog/stage1_reassess.json', JSON.stringify({ generatedAt: new Date().toISOString(), evaluatedAt: NOW, ...out }, null, 1));
   console.log(`live requests this run: ${out.liveRequests}`);
 }
