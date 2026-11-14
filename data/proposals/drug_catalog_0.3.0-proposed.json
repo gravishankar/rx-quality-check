@@ -4533,7 +4533,7 @@
     {
       "id": "nitrofurantoin",
       "display_name": "Nitrofurantoin",
-      "status": "ACTIVE",
+      "status": "INACTIVE",
       "ingredients": [
         "nitrofurantoin"
       ],
@@ -4545,7 +4545,7 @@
         "source": "CMS Medicare Part D Prescribers - by Geography and Drug, 2023, National (MUP_DPR_RY25_P04_V10_DY23_Geo.csv, SHA-256 876ff262...f4f8): top 200 generic names by total claims; RxNav (exact name, IN and PIN); openFDA NDC Directory (oral, human prescription)",
         "verified_on": "2026-11-13"
       },
-      "notes": "CMS Part D 2023 generic name(s): Nitrofurantoin Monohyd/M-Cryst; 3,776,730 claims. FDA oral prescription products found: 140 (capsule (128), suspension (11), for suspension (1))."
+      "notes": "CMS Part D 2023 generic name(s): Nitrofurantoin Monohyd/M-Cryst; 3,776,730 claims. FDA oral prescription products found: 140 (capsule (128), suspension (11), for suspension (1)). INACTIVE: HELD (not activated; distinct from policy EXCLUDED), 2026-11-14: formulation representation unresolved. FDA lists monohydrate/macrocrystals capsules as two components of the same ingredient (nitrofurantoin monohydrate 75 mg + nitrofurantoin macrocrystals 25 mg) while labels and recall notices state the total (100 mg); macrocrystals-only and monohydrate/macrocrystals products share totals but are different products. Same family as F3. See docs/CATALOG_STAGE1_READINESS.md S1-2."
     },
     {
       "id": "nystatin",
@@ -5769,6 +5769,12 @@
       "version": "0.3.0-proposed",
       "change": "Add alias \"hctz\" to hydrochlorothiazide (recall notices use it; correctness finding C2).",
       "source": "openFDA drug enforcement, 2026-11-13"
+    },
+    {
+      "date": "2026-11-14",
+      "version": "0.3.0-proposed",
+      "change": "Hold nitrofurantoin (INACTIVE): formulation representation unresolved (Stage 1 reassessment S1-2).",
+      "source": "docs/CATALOG_STAGE1_READINESS.md"
     }
   ]
 }

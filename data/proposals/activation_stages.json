@@ -762,13 +762,13 @@
   ]
  },
  {
-  "stage": 1,
+  "stage": 4,
   "rank": 106,
   "drug_id": "nitrofurantoin",
   "claims": 3776730,
   "oral_share": 1.0,
   "reasons": [
-   "single ingredient, oral tablets/capsules, one release type, every FDA product matched"
+   "HELD: formulation representation unresolved \u2014 two components of one ingredient (monohydrate 75 mg + macrocrystals 25 mg) in FDA listings vs a 100 mg total on labels and recall notices; same family as F3 (Stage 1 reassessment S1-2, 2026-11-14)"
   ]
  },
  {
