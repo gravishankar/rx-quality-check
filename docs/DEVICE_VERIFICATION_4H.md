@@ -105,19 +105,19 @@ use `PKG=org.rxrecallcheck.app.dev`. Keep every screenshot and command output as
 Session 1 — 2026-11-14, team tester, build 11 on the team's Pixel (model, Android version and camera app
 not yet recorded). Phone-only steps from the simplified checklist; result reported by the tester as
 "worked as expected". **Evidence: tester's report in the project conversation; no screenshots attached
-yet.** Each row is therefore "passed (reported)", not independently evidenced.
+yet.** Each row is therefore "passed, user-reported", not independently evidenced.
 
 | Step (phone only) | Check | Expected | Reported | Status |
 |---|---|---|---|---|
-| 1 | V0 build identity (About screen) | 0.1.10, build 11 | as expected | Passed (reported) |
-| 2 | Same label scanned twice | Same details and result both times | as expected when the label was read accurately; an earlier pair of scans differed, explained by scan accuracy (see note) | Passed (reported), with note |
-| 3 | No-NDC label (S4) | "Checking without an NDC" box; possible recall match; no request to rescan | as expected | Passed (reported) |
-| 4 | V2 cancel | "No photo was taken."; no photo warning | as expected | Passed (reported) |
-| 5 | V3a blank page | "We couldn't read your label"; photo tips; no result | as expected | Passed (reported) |
-| 6 | V4 app closed mid-scan (app-level part) | No warning, or the "Label photo still on this phone" warning until a later clean scan | as expected (which of the two was seen is not recorded) | Passed (reported) — outcome detail needed |
-| 7 | V5 camera app copy | No label photos in Google Photos | as expected | Passed (reported) |
-| 8 | V6a, V7 encryption self-test | All steps passed, incl. wrong key | as expected | Passed (reported) |
-| 9 | V8 delete all (app-level part) | Deleted; first-launch notice returns; next check works; self-test passes again | as expected | Passed (reported) |
+| 1 | V0 build identity (About screen) | 0.1.10, build 11 | as expected | Passed, user-reported |
+| 2 | Same label scanned twice | Same details and result both times | as expected when the label was read accurately; an earlier pair of scans differed, explained by scan accuracy (see note) | Passed, user-reported, with note |
+| 3 | No-NDC label (S4) | "Checking without an NDC" box; possible recall match; no request to rescan | as expected | Passed, user-reported |
+| 4 | V2 cancel | "No photo was taken."; no photo warning | as expected | Passed, user-reported |
+| 5 | V3a blank page | "We couldn't read your label"; photo tips; no result | as expected | Passed, user-reported |
+| 6 | V4 app closed mid-scan (app-level part) | No warning, or the "Label photo still on this phone" warning until a later clean scan | as expected (which of the two was seen is not recorded) | Passed, user-reported — outcome detail missing |
+| 7 | V5 camera app copy | No label photos in Google Photos | as expected | Passed, user-reported |
+| 8 | V6a, V7 encryption self-test | All steps passed, incl. wrong key | as expected | Passed, user-reported |
+| 9 | V8 delete all (app-level part) | Deleted; first-launch notice returns; next check works; self-test passes again | as expected | Passed, user-reported |
 | 10 | V12 recents thumbnail | Result expected to be **visible** (OD-21 open) | as expected | **Known gap confirmed**, not a pass |
 
 **Note on step 2 (scan accuracy).** An earlier pair of scans of the same bottle gave different results (no
@@ -128,9 +128,23 @@ for the team: consider making the strength and form confirmation more prominent;
 
 Still **untested** (need a Mac with `adb` and the USB cable): V1–V4 file-level checks of the photo cache,
 V3b (camera app disabled), V6b (database file encrypted on disk), V8 file-level deletion, V9 backup,
-V10 release logs, V11 networking. Not run in any session: none failed.
+V10 release logs, V11 networking. These security checks have **not been performed** in any session; they
+are neither passed nor failed and must not be reported as passed.
 
-| Passed (reported) | Failed | Untested | Known gap |
+**Missing supporting artifacts for session 1** (the user-reported passes stand; these would turn them into
+evidenced results):
+
+- screenshots of each step (About screen, both scans of step 2, the no-NDC box, the cancel and blank-page
+  messages, the step-6 screen, the self-test result, the delete confirmation, the recents view);
+- phone model, Android version and security patch level;
+- camera app name and version used for the scan;
+- which step-6 outcome was seen (no warning, or the "Label photo still on this phone" warning, and whether
+  it cleared after a later clean scan);
+- date and approximate time of each step;
+- the label (drug, strength, with/without NDC) used in steps 2 and 3 — described, not photographed if it
+  is a real patient label.
+
+| Passed, user-reported | Failed | Untested | Known gap |
 |---|---|---|---|
 | V0, V2, V3a, V4 (app level), V5, V6a, V7, V8 (app level), scan consistency, no-NDC flow | — | V1–V4 file level, V3b, V6b, V8 file level, V9, V10, V11 | V12 (recents thumbnail visible; OD-21) |
 

@@ -1,0 +1,1780 @@
+{
+ "_comment": "What the Stage 1 reassessment did NOT test: one exemplar product per drug was run (with and without its NDC). Product ranges from openFDA NDC Directory (oral, finished, prescription, single-ingredient products matching the ingredient; queried 2026-11-14; limit 1000 per drug). openFDA marks original packagers but never flags repackagers, so the rest are \"not flagged as original packager\". Release types from extended_drug_list_product_review.json.",
+ "drugs": {
+  "hydrochlorothiazide": {
+   "products": 170,
+   "strengths_listed": [
+    "10 mg/mL",
+    "12.5 mg/1",
+    "25 mg/1",
+    "50 mg/1",
+    "50 mg/5mL"
+   ],
+   "forms_listed": [
+    "CAPSULE",
+    "CAPSULE, GELATIN COATED",
+    "POWDER, FOR SUSPENSION",
+    "SOLUTION",
+    "TABLET"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 40,
+   "not_flagged_original": 130,
+   "tested": {
+    "product_ndc": "0172-2083",
+    "labeler": "Teva Pharmaceuticals USA, Inc.",
+    "strength": "25 MG",
+    "form": "TABLET",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "trazodone": {
+   "products": 169,
+   "strengths_listed": [
+    "10 mg/mL",
+    "100 mg/1",
+    "150 mg/1",
+    "25 mg/1",
+    "300 mg/1",
+    "50 mg/1",
+    "75 mg/1"
+   ],
+   "forms_listed": [
+    "SOLUTION",
+    "TABLET",
+    "TABLET, FILM COATED"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 48,
+   "not_flagged_original": 121,
+   "tested": {
+    "product_ndc": "0555-0711",
+    "labeler": "Teva Pharmaceuticals USA, Inc.",
+    "strength": "300 MG",
+    "form": "TABLET",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "simvastatin": {
+   "products": 160,
+   "strengths_listed": [
+    "10 mg/1",
+    "20 mg/1",
+    "40 mg/1",
+    "5 mg/1",
+    "80 mg/1"
+   ],
+   "forms_listed": [
+    "TABLET, FILM COATED"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 47,
+   "not_flagged_original": 113,
+   "tested": {
+    "product_ndc": "0615-7992",
+    "labeler": "NCS HealthCare of KY, LLC dba Vangard Labs",
+    "strength": "10 MG",
+    "form": "TABLET, FILM COATED",
+    "source_status": "VERIFIED"
+   }
+  },
+  "sertraline": {
+   "products": 229,
+   "strengths_listed": [
+    "100 mg/1",
+    "150 mg/1",
+    "20 mg/mL",
+    "200 mg/1",
+    "25 mg/1",
+    "50 mg/1",
+    "75 mg/1"
+   ],
+   "forms_listed": [
+    "CAPSULE",
+    "SOLUTION",
+    "SOLUTION, CONCENTRATE",
+    "TABLET",
+    "TABLET, FILM COATED"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 72,
+   "not_flagged_original": 157,
+   "tested": {
+    "product_ndc": "0615-8596",
+    "labeler": "NCS HealthCare of KY, LLC dba Vangard Labs",
+    "strength": "25 MG",
+    "form": "TABLET, FILM COATED",
+    "source_status": "VERIFIED"
+   }
+  },
+  "famotidine": {
+   "products": 176,
+   "strengths_listed": [
+    "20 mg/1",
+    "40 mg/1",
+    "40 mg/5mL"
+   ],
+   "forms_listed": [
+    "FOR SUSPENSION",
+    "POWDER, FOR SOLUTION",
+    "POWDER, FOR SUSPENSION",
+    "TABLET",
+    "TABLET, COATED",
+    "TABLET, FILM COATED"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 62,
+   "not_flagged_original": 114,
+   "tested": {
+    "product_ndc": "0172-5728",
+    "labeler": "Teva Pharmaceuticals USA, Inc.",
+    "strength": "20 MG",
+    "form": "TABLET, FILM COATED",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "duloxetine": {
+   "products": 205,
+   "strengths_listed": [
+    "120 mg/1",
+    "20 mg/1",
+    "30 mg/1",
+    "40 mg/1",
+    "60 mg/1",
+    "80 mg/1",
+    "90 mg/1"
+   ],
+   "forms_listed": [
+    "CAPSULE, DELAYED RELEASE",
+    "CAPSULE, DELAYED RELEASE PELLETS"
+   ],
+   "release_types": [
+    "DR"
+   ],
+   "original_packager_products": 80,
+   "not_flagged_original": 125,
+   "tested": {
+    "product_ndc": "25000-609",
+    "labeler": "MARKSANS PHARMA LIMITED",
+    "strength": "30 MG",
+    "form": "CAPSULE, DELAYED RELEASE",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "montelukast": {
+   "products": 93,
+   "strengths_listed": [
+    "10 mg/1",
+    "4 mg/1",
+    "4 mg/500mg",
+    "5 mg/1"
+   ],
+   "forms_listed": [
+    "GRANULE",
+    "TABLET",
+    "TABLET, CHEWABLE",
+    "TABLET, COATED",
+    "TABLET, FILM COATED"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 45,
+   "not_flagged_original": 48,
+   "tested": {
+    "product_ndc": "0781-5560",
+    "labeler": "Sandoz Inc",
+    "strength": "10 MG",
+    "form": "TABLET, FILM COATED",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "meloxicam": {
+   "products": 151,
+   "strengths_listed": [
+    "10 mg/1",
+    "15 mg/1",
+    "5 mg/1",
+    "7.5 mg/1",
+    "7.5 mg/5mL"
+   ],
+   "forms_listed": [
+    "CAPSULE",
+    "SUSPENSION",
+    "TABLET"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 43,
+   "not_flagged_original": 108,
+   "tested": {
+    "product_ndc": "0615-8040",
+    "labeler": "NCS HealthCare of KY, LLC dba Vangard Labs",
+    "strength": "7.5 MG",
+    "form": "TABLET",
+    "source_status": "VERIFIED"
+   }
+  },
+  "pravastatin": {
+   "products": 185,
+   "strengths_listed": [
+    "10 mg/1",
+    "20 mg/1",
+    "30 mg/1",
+    "40 mg/1",
+    "60 mg/1",
+    "80 mg/1"
+   ],
+   "forms_listed": [
+    "TABLET",
+    "TABLET, FILM COATED"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 56,
+   "not_flagged_original": 129,
+   "tested": {
+    "product_ndc": "0093-7201",
+    "labeler": "Teva Pharmaceuticals USA, Inc.",
+    "strength": "20 MG",
+    "form": "TABLET",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "allopurinol": {
+   "products": 171,
+   "strengths_listed": [
+    "100 mg/1",
+    "200 mg/1",
+    "300 mg/1"
+   ],
+   "forms_listed": [
+    "TABLET"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 45,
+   "not_flagged_original": 126,
+   "tested": {
+    "product_ndc": "0378-0137",
+    "labeler": "Mylan Pharmaceuticals Inc.",
+    "strength": "100 MG",
+    "form": "TABLET",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "amoxicillin": {
+   "products": 280,
+   "strengths_listed": [
+    "125 mg/1",
+    "125 mg/5mL",
+    "200 mg/5mL",
+    "250 mg/1",
+    "250 mg/5mL",
+    "400 mg/5mL",
+    "500 mg/1",
+    "875 mg/1"
+   ],
+   "forms_listed": [
+    "CAPSULE",
+    "FOR SUSPENSION",
+    "POWDER, FOR SUSPENSION",
+    "TABLET, CHEWABLE",
+    "TABLET, COATED",
+    "TABLET, FILM COATED"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 67,
+   "not_flagged_original": 213,
+   "tested": {
+    "product_ndc": "0093-2263",
+    "labeler": "Teva Pharmaceuticals USA, Inc.",
+    "strength": "500 MG",
+    "form": "TABLET, FILM COATED",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "azithromycin": {
+   "products": 187,
+   "strengths_listed": [
+    "100 mg/5mL",
+    "200 mg/5mL",
+    "250 mg/1",
+    "500 mg/1",
+    "600 mg/1"
+   ],
+   "forms_listed": [
+    "POWDER, FOR SUSPENSION",
+    "SUSPENSION",
+    "TABLET",
+    "TABLET, FILM COATED"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 65,
+   "not_flagged_original": 122,
+   "tested": {
+    "product_ndc": "68094-799",
+    "labeler": "Precision Dose, Inc.",
+    "strength": "500 MG",
+    "form": "TABLET, FILM COATED",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "alendronate": {
+   "products": 36,
+   "strengths_listed": [
+    "10 mg/1",
+    "35 mg/1",
+    "40 mg/1",
+    "5 mg/1",
+    "70 mg/1",
+    "70 mg/75mL",
+    "91.37 mg/1"
+   ],
+   "forms_listed": [
+    "SOLUTION",
+    "TABLET",
+    "TABLET, EFFERVESCENT"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 26,
+   "not_flagged_original": 10,
+   "tested": {
+    "product_ndc": "65862-328",
+    "labeler": "Aurobindo Pharma Limited",
+    "strength": "35 MG",
+    "form": "TABLET",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "empagliflozin": {
+   "products": 11,
+   "strengths_listed": [
+    "10 mg/1",
+    "25 mg/1"
+   ],
+   "forms_listed": [
+    "TABLET, FILM COATED"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 0,
+   "not_flagged_original": 11,
+   "tested": {
+    "product_ndc": "0597-0152",
+    "labeler": "Boehringer Ingelheim Pharmaceuticals, Inc.",
+    "strength": "10 MG",
+    "form": "TABLET, FILM COATED",
+    "source_status": "NOT_CHECKED"
+   }
+  },
+  "spironolactone": {
+   "products": 181,
+   "strengths_listed": [
+    "100 mg/1",
+    "25 mg/1",
+    "25 mg/5mL",
+    "50 mg/1"
+   ],
+   "forms_listed": [
+    "SUSPENSION",
+    "TABLET",
+    "TABLET, COATED",
+    "TABLET, FILM COATED"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 48,
+   "not_flagged_original": 133,
+   "tested": {
+    "product_ndc": "0378-0243",
+    "labeler": "Mylan Pharmaceuticals Inc.",
+    "strength": "50 MG",
+    "form": "TABLET, FILM COATED",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "mirtazapine": {
+   "products": 144,
+   "strengths_listed": [
+    "15 mg/1",
+    "30 mg/1",
+    "45 mg/1",
+    "7.5 mg/1"
+   ],
+   "forms_listed": [
+    "TABLET",
+    "TABLET, FILM COATED",
+    "TABLET, ORALLY DISINTEGRATING"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 53,
+   "not_flagged_original": 91,
+   "tested": {
+    "product_ndc": "0378-3515",
+    "labeler": "Mylan Pharmaceuticals Inc.",
+    "strength": "15 MG",
+    "form": "TABLET, FILM COATED",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "donepezil": {
+   "products": 73,
+   "strengths_listed": [
+    "10 mg/1",
+    "23 mg/1",
+    "5 mg/1"
+   ],
+   "forms_listed": [
+    "TABLET",
+    "TABLET, FILM COATED",
+    "TABLET, ORALLY DISINTEGRATING"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 39,
+   "not_flagged_original": 34,
+   "tested": {
+    "product_ndc": "0615-7951",
+    "labeler": "NCS HealthCare of KY, LLC dba Vangard Labs",
+    "strength": "5 MG",
+    "form": "TABLET, FILM COATED",
+    "source_status": "VERIFIED"
+   }
+  },
+  "ibuprofen": {
+   "products": 319,
+   "strengths_listed": [
+    "100 mg/5mL",
+    "300 mg/1",
+    "400 mg/1",
+    "600 mg/1",
+    "800 mg/1"
+   ],
+   "forms_listed": [
+    "SUSPENSION",
+    "TABLET",
+    "TABLET, FILM COATED"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 74,
+   "not_flagged_original": 245,
+   "tested": {
+    "product_ndc": "25000-123",
+    "labeler": "MARKSANS PHARMA LIMITED",
+    "strength": "800 MG",
+    "form": "TABLET",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "cephalexin": {
+   "products": 184,
+   "strengths_listed": [
+    "125 mg/5mL",
+    "250 mg/1",
+    "250 mg/5mL",
+    "333 mg/1",
+    "500 mg/1",
+    "750 mg/1"
+   ],
+   "forms_listed": [
+    "CAPSULE",
+    "FOR SUSPENSION",
+    "POWDER, FOR SUSPENSION",
+    "TABLET",
+    "TABLET, FILM COATED"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 44,
+   "not_flagged_original": 140,
+   "tested": {
+    "product_ndc": "0093-2238",
+    "labeler": "Teva Pharmaceuticals USA, Inc.",
+    "strength": "250 MG",
+    "form": "TABLET",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "buspirone": {
+   "products": 277,
+   "strengths_listed": [
+    "10 mg/1",
+    "12.5 mg/1",
+    "15 mg/1",
+    "2.5 mg/1",
+    "30 mg/1",
+    "5 mg/1",
+    "7.5 mg/1"
+   ],
+   "forms_listed": [
+    "CAPSULE",
+    "TABLET"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 95,
+   "not_flagged_original": 182,
+   "tested": {
+    "product_ndc": "0093-0053",
+    "labeler": "Teva Pharmaceuticals USA, Inc.",
+    "strength": "5 MG",
+    "form": "TABLET",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "ezetimibe": {
+   "products": 42,
+   "strengths_listed": [
+    "10 mg/1"
+   ],
+   "forms_listed": [
+    "TABLET"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 16,
+   "not_flagged_original": 26,
+   "tested": {
+    "product_ndc": "0904-7103",
+    "labeler": "Major Pharmaceuticals",
+    "strength": "10 MG",
+    "form": "TABLET",
+    "source_status": "VERIFIED"
+   }
+  },
+  "finasteride": {
+   "products": 72,
+   "strengths_listed": [
+    "1 mg/1",
+    "5 mg/1"
+   ],
+   "forms_listed": [
+    "TABLET",
+    "TABLET, COATED",
+    "TABLET, FILM COATED"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 19,
+   "not_flagged_original": 53,
+   "tested": {
+    "product_ndc": "0615-8562",
+    "labeler": "NCS HealthCare of KY, LLC dba Vangard Labs",
+    "strength": "5 MG",
+    "form": "TABLET",
+    "source_status": "VERIFIED"
+   }
+  },
+  "atenolol": {
+   "products": 129,
+   "strengths_listed": [
+    "100 mg/1",
+    "25 mg/1",
+    "50 mg/1"
+   ],
+   "forms_listed": [
+    "TABLET"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 27,
+   "not_flagged_original": 102,
+   "tested": {
+    "product_ndc": "0093-0752",
+    "labeler": "Teva Pharmaceuticals USA, Inc.",
+    "strength": "50 MG",
+    "form": "TABLET",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "tizanidine": {
+   "products": 184,
+   "strengths_listed": [
+    "2 mg/1",
+    "2 mg/5mL",
+    "4 mg/1",
+    "6 mg/1",
+    "8 mg/1"
+   ],
+   "forms_listed": [
+    "CAPSULE",
+    "CAPSULE, GELATIN COATED",
+    "SOLUTION",
+    "TABLET"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 70,
+   "not_flagged_original": 114,
+   "tested": {
+    "product_ndc": "0615-8468",
+    "labeler": "NCS HealthCare of KY, LLC dba Vangard Labs",
+    "strength": "2 MG",
+    "form": "TABLET",
+    "source_status": "VERIFIED"
+   }
+  },
+  "hydralazine": {
+   "products": 120,
+   "strengths_listed": [
+    "10 mg/1",
+    "100 mg/1",
+    "25 mg/1",
+    "50 mg/1"
+   ],
+   "forms_listed": [
+    "TABLET",
+    "TABLET, FILM COATED"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 46,
+   "not_flagged_original": 74,
+   "tested": {
+    "product_ndc": "0615-7973",
+    "labeler": "NCS HealthCare of KY, LLC dba Vangard Labs",
+    "strength": "100 MG",
+    "form": "TABLET",
+    "source_status": "VERIFIED"
+   }
+  },
+  "celecoxib": {
+   "products": 238,
+   "strengths_listed": [
+    "10 mg/mL",
+    "100 mg/1",
+    "120 mg/4.8mL",
+    "200 mg/1",
+    "400 mg/1",
+    "50 mg/1"
+   ],
+   "forms_listed": [
+    "CAPSULE",
+    "LIQUID",
+    "SUSPENSION"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 111,
+   "not_flagged_original": 127,
+   "tested": {
+    "product_ndc": "0591-3982",
+    "labeler": "Actavis Pharma, Inc.",
+    "strength": "50 MG",
+    "form": "CAPSULE",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "baclofen": {
+   "products": 218,
+   "strengths_listed": [
+    "10 mg/1",
+    "10 mg/5mL",
+    "15 mg/1",
+    "20 mg/1",
+    "5 mg/1",
+    "5 mg/5mL",
+    "5 mg/mL"
+   ],
+   "forms_listed": [
+    "GRANULE",
+    "SOLUTION",
+    "SUSPENSION",
+    "TABLET"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 70,
+   "not_flagged_original": 148,
+   "tested": {
+    "product_ndc": "0172-4096",
+    "labeler": "Teva Pharmaceuticals USA, Inc.",
+    "strength": "10 MG",
+    "form": "TABLET",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "ciprofloxacin": {
+   "products": 142,
+   "strengths_listed": [
+    "250 mg/1",
+    "500 mg/1",
+    "750 mg/1"
+   ],
+   "forms_listed": [
+    "TABLET",
+    "TABLET, COATED",
+    "TABLET, FILM COATED"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 36,
+   "not_flagged_original": 106,
+   "tested": {
+    "product_ndc": "0143-9928",
+    "labeler": "Hikma Pharmaceuticals USA Inc.",
+    "strength": "500 MG",
+    "form": "TABLET, FILM COATED",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "glimepiride": {
+   "products": 105,
+   "strengths_listed": [
+    "1 mg/1",
+    "2 mg/1",
+    "3 mg/1",
+    "4 mg/1",
+    "6 mg/1",
+    "8 mg/1"
+   ],
+   "forms_listed": [
+    "TABLET"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 31,
+   "not_flagged_original": 74,
+   "tested": {
+    "product_ndc": "0615-8332",
+    "labeler": "NCS HealthCare of KY, Inc dba Vangard Labs",
+    "strength": "1 MG",
+    "form": "TABLET",
+    "source_status": "VERIFIED"
+   }
+  },
+  "ondansetron": {
+   "products": 219,
+   "strengths_listed": [
+    "16 mg/1",
+    "24 mg/1",
+    "4 mg/1",
+    "4 mg/5mL",
+    "8 mg/1"
+   ],
+   "forms_listed": [
+    "SOLUTION",
+    "TABLET",
+    "TABLET, FILM COATED",
+    "TABLET, ORALLY DISINTEGRATING"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 56,
+   "not_flagged_original": 163,
+   "tested": {
+    "product_ndc": "83980-017",
+    "labeler": "Ipca Laboratories Limited",
+    "strength": "4 MG",
+    "form": "TABLET, FILM COATED",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "valsartan": {
+   "products": 144,
+   "strengths_listed": [
+    "160 mg/1",
+    "320 mg/1",
+    "4 mg/mL",
+    "40 mg/1",
+    "80 mg/1"
+   ],
+   "forms_listed": [
+    "SOLUTION",
+    "TABLET",
+    "TABLET, FILM COATED"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 95,
+   "not_flagged_original": 49,
+   "tested": {
+    "product_ndc": "0378-5807",
+    "labeler": "Mylan Pharmaceuticals Inc.",
+    "strength": "40 MG",
+    "form": "TABLET, FILM COATED",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "aripiprazole": {
+   "products": 269,
+   "strengths_listed": [
+    "1 mg/mL",
+    "10 mg/1",
+    "15 mg/1",
+    "2 mg/1",
+    "20 mg/1",
+    "30 mg/1",
+    "5 mg/1"
+   ],
+   "forms_listed": [
+    "FILM, SOLUBLE",
+    "SOLUTION",
+    "TABLET",
+    "TABLET, ORALLY DISINTEGRATING"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 173,
+   "not_flagged_original": 96,
+   "tested": {
+    "product_ndc": "0615-8375",
+    "labeler": "NCS HealthCare of KY, LLC dba Vangard Labs",
+    "strength": "5 MG",
+    "form": "TABLET",
+    "source_status": "VERIFIED"
+   }
+  },
+  "risperidone": {
+   "products": 170,
+   "strengths_listed": [
+    ".25 mg/1",
+    ".5 mg/1",
+    "1 mg/1",
+    "1 mg/mL",
+    "2 mg/1",
+    "3 mg/1",
+    "4 mg/1"
+   ],
+   "forms_listed": [
+    "SOLUTION",
+    "TABLET",
+    "TABLET, FILM COATED",
+    "TABLET, ORALLY DISINTEGRATING"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 93,
+   "not_flagged_original": 77,
+   "tested": {
+    "product_ndc": "0615-8196",
+    "labeler": "NCS HealthCare of KY, LLC dba Vangard Labs",
+    "strength": ".25 MG",
+    "form": "TABLET",
+    "source_status": "VERIFIED"
+   }
+  },
+  "olanzapine": {
+   "products": 205,
+   "strengths_listed": [
+    "10 mg/1",
+    "15 mg/1",
+    "2.5 mg/1",
+    "20 mg/1",
+    "5 mg/1",
+    "7.5 mg/1"
+   ],
+   "forms_listed": [
+    "TABLET",
+    "TABLET, FILM COATED",
+    "TABLET, ORALLY DISINTEGRATING"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 120,
+   "not_flagged_original": 85,
+   "tested": {
+    "product_ndc": "0093-5245",
+    "labeler": "Teva Pharmaceuticals USA, Inc.",
+    "strength": "5 MG",
+    "form": "TABLET, ORALLY DISINTEGRATING",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "nitrofurantoin": {
+   "products": 63,
+   "strengths_listed": [
+    "100 mg/1",
+    "25 mg/1",
+    "25 mg/5mL",
+    "50 mg/1",
+    "50 mg/5mL"
+   ],
+   "forms_listed": [
+    "CAPSULE",
+    "FOR SUSPENSION",
+    "SUSPENSION"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 39,
+   "not_flagged_original": 24,
+   "tested": {
+    "product_ndc": "0185-0122",
+    "labeler": "Sandoz Inc",
+    "strength": "75 MG/25 MG",
+    "form": "CAPSULE",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "mirabegron": {
+   "products": 23,
+   "strengths_listed": [
+    "25 mg/1",
+    "50 mg/1",
+    "8 mg/mL"
+   ],
+   "forms_listed": [
+    "FOR SUSPENSION, EXTENDED RELEASE",
+    "GRANULE, FOR SUSPENSION, EXTENDED RELEASE",
+    "TABLET, EXTENDED RELEASE",
+    "TABLET, FILM COATED, EXTENDED RELEASE"
+   ],
+   "release_types": [
+    "ER"
+   ],
+   "original_packager_products": 16,
+   "not_flagged_original": 7,
+   "tested": {
+    "product_ndc": "67184-0571",
+    "labeler": "Qilu Pharmaceutical Co., Ltd.",
+    "strength": "25 MG",
+    "form": "TABLET, FILM COATED, EXTENDED RELEASE",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "amitriptyline": {
+   "products": 212,
+   "strengths_listed": [
+    "10 mg/1",
+    "100 mg/1",
+    "150 mg/1",
+    "25 mg/1",
+    "50 mg/1",
+    "75 mg/1"
+   ],
+   "forms_listed": [
+    "TABLET",
+    "TABLET, COATED",
+    "TABLET, FILM COATED"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 77,
+   "not_flagged_original": 135,
+   "tested": {
+    "product_ndc": "0781-1486",
+    "labeler": "Sandoz Inc",
+    "strength": "10 MG",
+    "form": "TABLET, FILM COATED",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "fluconazole": {
+   "products": 153,
+   "strengths_listed": [
+    "10 mg/mL",
+    "100 mg/1",
+    "1400 mg/35mL",
+    "150 mg/1",
+    "200 mg/1",
+    "40 mg/mL",
+    "50 mg/1"
+   ],
+   "forms_listed": [
+    "POWDER, FOR SUSPENSION",
+    "TABLET"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 53,
+   "not_flagged_original": 100,
+   "tested": {
+    "product_ndc": "0904-6500",
+    "labeler": "Major Pharmaceuticals",
+    "strength": "100 MG",
+    "form": "TABLET",
+    "source_status": "VERIFIED"
+   }
+  },
+  "pioglitazone": {
+   "products": 68,
+   "strengths_listed": [
+    "15 mg/1",
+    "30 mg/1",
+    "45 mg/1"
+   ],
+   "forms_listed": [
+    "TABLET"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 33,
+   "not_flagged_original": 35,
+   "tested": {
+    "product_ndc": "0093-7271",
+    "labeler": "Teva Pharmaceuticals USA, Inc.",
+    "strength": "15 MG",
+    "form": "TABLET",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "olmesartan": {
+   "products": 131,
+   "strengths_listed": [
+    "20 mg/1",
+    "40 mg/1",
+    "5 mg/1"
+   ],
+   "forms_listed": [
+    "TABLET",
+    "TABLET, COATED",
+    "TABLET, FILM COATED"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 75,
+   "not_flagged_original": 56,
+   "tested": {
+    "product_ndc": "0527-2425",
+    "labeler": "Lannett Company, Inc.",
+    "strength": "5 MG",
+    "form": "TABLET, FILM COATED",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "valacyclovir": {
+   "products": 117,
+   "strengths_listed": [
+    "1 g/1",
+    "1000 mg/1",
+    "500 mg/1"
+   ],
+   "forms_listed": [
+    "TABLET",
+    "TABLET, FILM COATED"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 26,
+   "not_flagged_original": 91,
+   "tested": {
+    "product_ndc": "0378-4275",
+    "labeler": "Mylan Pharmaceuticals Inc.",
+    "strength": "500 MG",
+    "form": "TABLET, FILM COATED",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "amiodarone": {
+   "products": 43,
+   "strengths_listed": [
+    "100 mg/1",
+    "200 mg/1",
+    "300 mg/1",
+    "400 mg/1"
+   ],
+   "forms_listed": [
+    "TABLET"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 20,
+   "not_flagged_original": 23,
+   "tested": {
+    "product_ndc": "0245-0144",
+    "labeler": "Upsher-Smith Laboratories, LLC",
+    "strength": "100 MG",
+    "form": "TABLET",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "chlorthalidone": {
+   "products": 105,
+   "strengths_listed": [
+    "12.5 mg/1",
+    "15 mg/1",
+    "25 mg/1",
+    "50 mg/1"
+   ],
+   "forms_listed": [
+    "TABLET"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 48,
+   "not_flagged_original": 57,
+   "tested": {
+    "product_ndc": "0378-0213",
+    "labeler": "Mylan Pharmaceuticals Inc.",
+    "strength": "50 MG",
+    "form": "TABLET",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "meclizine": {
+   "products": 72,
+   "strengths_listed": [
+    "12.5 mg/1",
+    "25 mg/1",
+    "50 mg/1"
+   ],
+   "forms_listed": [
+    "TABLET",
+    "TABLET, CHEWABLE",
+    "TABLET, FILM COATED"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 22,
+   "not_flagged_original": 50,
+   "tested": {
+    "product_ndc": "0615-8514",
+    "labeler": "NCS HealthCare of KY, LLC dba Vangard Labs",
+    "strength": "12.5 MG",
+    "form": "TABLET",
+    "source_status": "VERIFIED"
+   }
+  },
+  "torsemide": {
+   "products": 63,
+   "strengths_listed": [
+    "10 mg/1",
+    "100 mg/1",
+    "20 mg/1",
+    "40 mg/1",
+    "5 mg/1"
+   ],
+   "forms_listed": [
+    "TABLET",
+    "TABLET, FILM COATED"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 30,
+   "not_flagged_original": 33,
+   "tested": {
+    "product_ndc": "0054-0077",
+    "labeler": "Hikma Pharmaceuticals USA Inc.",
+    "strength": "20 MG",
+    "form": "TABLET",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "lovastatin": {
+   "products": 72,
+   "strengths_listed": [
+    "10 mg/1",
+    "20 mg/1",
+    "40 mg/1"
+   ],
+   "forms_listed": [
+    "TABLET"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 12,
+   "not_flagged_original": 60,
+   "tested": {
+    "product_ndc": "0093-0576",
+    "labeler": "Teva Pharmaceuticals USA, Inc.",
+    "strength": "20 MG",
+    "form": "TABLET",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "methocarbamol": {
+   "products": 200,
+   "strengths_listed": [
+    "1000 mg/1",
+    "500 mg/1",
+    "750 mg/1",
+    "750 mg/5mL"
+   ],
+   "forms_listed": [
+    "SUSPENSION",
+    "TABLET",
+    "TABLET, COATED",
+    "TABLET, FILM COATED"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 35,
+   "not_flagged_original": 165,
+   "tested": {
+    "product_ndc": "0276-0510",
+    "labeler": "Misemer Pharmaceutical",
+    "strength": "1000 MG",
+    "form": "TABLET, COATED",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "levofloxacin": {
+   "products": 96,
+   "strengths_listed": [
+    "25 mg/mL",
+    "250 mg/1",
+    "500 mg/1",
+    "750 mg/1"
+   ],
+   "forms_listed": [
+    "SOLUTION",
+    "TABLET",
+    "TABLET, FILM COATED"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 26,
+   "not_flagged_original": 70,
+   "tested": {
+    "product_ndc": "65841-693",
+    "labeler": "Zydus Lifesciences Limited",
+    "strength": "750 MG",
+    "form": "TABLET, FILM COATED",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "irbesartan": {
+   "products": 83,
+   "strengths_listed": [
+    "150 mg/1",
+    "300 mg/1",
+    "75 mg/1"
+   ],
+   "forms_listed": [
+    "TABLET",
+    "TABLET, FILM COATED"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 52,
+   "not_flagged_original": 31,
+   "tested": {
+    "product_ndc": "29300-212",
+    "labeler": "Unichem Pharmaceuticals (USA), Inc.",
+    "strength": "75 MG",
+    "form": "TABLET",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "hydroxychloroquine": {
+   "products": 58,
+   "strengths_listed": [
+    "100 mg/1",
+    "200 mg/1",
+    "300 mg/1",
+    "400 mg/1"
+   ],
+   "forms_listed": [
+    "TABLET",
+    "TABLET, FILM COATED"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 25,
+   "not_flagged_original": 33,
+   "tested": {
+    "product_ndc": "0093-2401",
+    "labeler": "Teva Pharmaceuticals USA, Inc.",
+    "strength": "200 MG",
+    "form": "TABLET, FILM COATED",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "dicyclomine": {
+   "products": 121,
+   "strengths_listed": [
+    "10 mg/1",
+    "10 mg/5mL",
+    "20 mg/1",
+    "40 mg/1"
+   ],
+   "forms_listed": [
+    "CAPSULE",
+    "SOLUTION",
+    "TABLET"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 32,
+   "not_flagged_original": 89,
+   "tested": {
+    "product_ndc": "59651-720",
+    "labeler": "Aurobindo Pharma Limited",
+    "strength": "20 MG",
+    "form": "TABLET",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "linaclotide": {
+   "products": 4,
+   "strengths_listed": [
+    "145 ug/1",
+    "290 ug/1",
+    "72 ug/1"
+   ],
+   "forms_listed": [
+    "CAPSULE, GELATIN COATED"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 3,
+   "not_flagged_original": 1,
+   "tested": {
+    "product_ndc": "0456-1201",
+    "labeler": "Allergan, Inc.",
+    "strength": "145 UG",
+    "form": "CAPSULE, GELATIN COATED",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "sucralfate": {
+   "products": 70,
+   "strengths_listed": [
+    "1 g/1",
+    "1 g/10mL"
+   ],
+   "forms_listed": [
+    "SUSPENSION",
+    "TABLET"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 24,
+   "not_flagged_original": 46,
+   "tested": {
+    "product_ndc": "0093-2210",
+    "labeler": "Teva Pharmaceuticals USA, Inc.",
+    "strength": "1 G",
+    "form": "TABLET",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "benazepril": {
+   "products": 88,
+   "strengths_listed": [
+    "10 mg/1",
+    "20 mg/1",
+    "40 mg/1",
+    "5 mg/1"
+   ],
+   "forms_listed": [
+    "TABLET",
+    "TABLET, COATED",
+    "TABLET, FILM COATED"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 28,
+   "not_flagged_original": 60,
+   "tested": {
+    "product_ndc": "23155-749",
+    "labeler": "Heritage Pharmaceuticals Inc. d/b/a Avet Pharmaceuticals Inc.",
+    "strength": "5 MG",
+    "form": "TABLET",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "bumetanide": {
+   "products": 95,
+   "strengths_listed": [
+    ".5 mg/1",
+    "1 mg/1",
+    "2 mg/1"
+   ],
+   "forms_listed": [
+    "TABLET"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 54,
+   "not_flagged_original": 41,
+   "tested": {
+    "product_ndc": "0185-0128",
+    "labeler": "Sandoz Inc",
+    "strength": ".5 MG",
+    "form": "TABLET",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "enalapril": {
+   "products": 107,
+   "strengths_listed": [
+    "1 mg/mL",
+    "10 mg/1",
+    "2.5 mg/1",
+    "20 mg/1",
+    "5 mg/1"
+   ],
+   "forms_listed": [
+    "SOLUTION",
+    "TABLET"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 48,
+   "not_flagged_original": 59,
+   "tested": {
+    "product_ndc": "0904-7309",
+    "labeler": "Major Pharmaceuticals",
+    "strength": "2.5 MG",
+    "form": "TABLET",
+    "source_status": "VERIFIED"
+   }
+  },
+  "cefdinir": {
+   "products": 81,
+   "strengths_listed": [
+    "125 mg/5mL",
+    "250 mg/5mL",
+    "300 mg/1"
+   ],
+   "forms_listed": [
+    "CAPSULE",
+    "POWDER, FOR SUSPENSION"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 17,
+   "not_flagged_original": 64,
+   "tested": {
+    "product_ndc": "0093-3160",
+    "labeler": "Teva Pharmaceuticals USA, Inc.",
+    "strength": "300 MG",
+    "form": "CAPSULE",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "benztropine": {
+   "products": 51,
+   "strengths_listed": [
+    ".5 mg/1",
+    "1 mg/1",
+    "2 mg/1"
+   ],
+   "forms_listed": [
+    "TABLET"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 24,
+   "not_flagged_original": 27,
+   "tested": {
+    "product_ndc": "0603-2433",
+    "labeler": "Par Health USA, LLC",
+    "strength": ".5 MG",
+    "form": "TABLET",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "icosapent_ethyl": {
+   "products": 39,
+   "strengths_listed": [
+    ".5 g/1",
+    "1 g/1",
+    "1000 mg/1",
+    "500 mg/1"
+   ],
+   "forms_listed": [
+    "CAPSULE",
+    "CAPSULE, LIQUID FILLED"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 29,
+   "not_flagged_original": 10,
+   "tested": {
+    "product_ndc": "0054-0508",
+    "labeler": "Hikma Pharmaceuticals USA Inc.",
+    "strength": "1 G",
+    "form": "CAPSULE",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "acyclovir": {
+   "products": 156,
+   "strengths_listed": [
+    "200 mg/1",
+    "200 mg/5mL",
+    "400 mg/1",
+    "800 mg/1"
+   ],
+   "forms_listed": [
+    "CAPSULE",
+    "SUSPENSION",
+    "TABLET"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 45,
+   "not_flagged_original": 111,
+   "tested": {
+    "product_ndc": "69117-0018",
+    "labeler": "YILING PHARMACEUTICAL, INC.",
+    "strength": "400 MG",
+    "form": "TABLET",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "sumatriptan": {
+   "products": 74,
+   "strengths_listed": [
+    "100 mg/1",
+    "25 mg/1",
+    "50 mg/1"
+   ],
+   "forms_listed": [
+    "TABLET",
+    "TABLET, FILM COATED"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 24,
+   "not_flagged_original": 50,
+   "tested": {
+    "product_ndc": "0378-5630",
+    "labeler": "Mylan Pharmaceuticals Inc.",
+    "strength": "25 MG",
+    "form": "TABLET, FILM COATED",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "anastrozole": {
+   "products": 41,
+   "strengths_listed": [
+    "1 mg/1"
+   ],
+   "forms_listed": [
+    "TABLET",
+    "TABLET, COATED",
+    "TABLET, FILM COATED"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 12,
+   "not_flagged_original": 29,
+   "tested": {
+    "product_ndc": "0093-7536",
+    "labeler": "Teva Pharmaceuticals USA, Inc.",
+    "strength": "1 MG",
+    "form": "TABLET, FILM COATED",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "ramipril": {
+   "products": 69,
+   "strengths_listed": [
+    "1.25 mg/1",
+    "10 mg/1",
+    "2.5 mg/1",
+    "5 mg/1"
+   ],
+   "forms_listed": [
+    "CAPSULE"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 39,
+   "not_flagged_original": 30,
+   "tested": {
+    "product_ndc": "0054-0106",
+    "labeler": "Hikma Pharmaceuticals USA Inc.",
+    "strength": "1.25 MG",
+    "form": "CAPSULE",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "ergocalciferol": {
+   "products": 37,
+   "strengths_listed": [
+    "1.25 mg/1"
+   ],
+   "forms_listed": [
+    "CAPSULE",
+    "CAPSULE, LIQUID FILLED"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 5,
+   "not_flagged_original": 32,
+   "tested": {
+    "product_ndc": "42291-266",
+    "labeler": "AvKARE",
+    "strength": "1.25 MG",
+    "form": "CAPSULE, LIQUID FILLED",
+    "source_status": "VERIFIED"
+   }
+  },
+  "linagliptin": {
+   "products": 3,
+   "strengths_listed": [
+    "5 mg/1"
+   ],
+   "forms_listed": [
+    "TABLET, FILM COATED"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 1,
+   "not_flagged_original": 2,
+   "tested": {
+    "product_ndc": "0597-0140",
+    "labeler": "Boehringer Ingelheim Pharmaceuticals, Inc.",
+    "strength": "5 MG",
+    "form": "TABLET, FILM COATED",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "promethazine": {
+   "products": 91,
+   "strengths_listed": [
+    "12.5 mg/1",
+    "25 mg/1",
+    "50 mg/1",
+    "6.25 mg/5mL"
+   ],
+   "forms_listed": [
+    "SOLUTION",
+    "SYRUP",
+    "TABLET"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 26,
+   "not_flagged_original": 65,
+   "tested": {
+    "product_ndc": "10702-003",
+    "labeler": "KVK-Tech, Inc.",
+    "strength": "25 MG",
+    "form": "TABLET",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "dexamethasone": {
+   "products": 144,
+   "strengths_listed": [
+    ".25 mg/1",
+    ".5 mg/.5mg",
+    ".5 mg/1",
+    ".5 mg/5mL",
+    ".75 mg/.75mg",
+    ".75 mg/1",
+    "1 mg/1",
+    "1 mg/mL",
+    "1.5 mg/1",
+    "2 mg/1",
+    "20 mg/1",
+    "4 mg/1",
+    "6 mg/1"
+   ],
+   "forms_listed": [
+    "ELIXIR",
+    "SOLUTION",
+    "SOLUTION, CONCENTRATE",
+    "TABLET"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 54,
+   "not_flagged_original": 90,
+   "tested": {
+    "product_ndc": "66993-730",
+    "labeler": "Prasco Laboratories",
+    "strength": "4 MG",
+    "form": "TABLET",
+    "source_status": "NOT_APPLICABLE"
+   }
+  },
+  "colchicine": {
+   "products": 49,
+   "strengths_listed": [
+    ".5 mg/1",
+    ".6 mg/1",
+    ".6 mg/5mL"
+   ],
+   "forms_listed": [
+    "CAPSULE",
+    "SOLUTION",
+    "TABLET",
+    "TABLET, FILM COATED"
+   ],
+   "release_types": [
+    "IR"
+   ],
+   "original_packager_products": 18,
+   "not_flagged_original": 31,
+   "tested": {
+    "product_ndc": "0254-0460",
+    "labeler": "Par Health USA, LLC",
+    "strength": ".6 MG",
+    "form": "CAPSULE",
+    "source_status": "NOT_APPLICABLE"
+   }
+  }
+ }
+}
