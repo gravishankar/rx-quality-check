@@ -9,6 +9,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { runF1Comparison } from '../../scripts/catalog/f1_before_after.ts';
 import { splitIngredientName } from '../../mobile/src/rules/ingredients.ts';
+import { directoryProductFrom, identityFromProduct } from '../../mobile/src/rules/identity.ts';
+import { assessRecord } from '../../mobile/src/rules/recallRecord.ts';
 import { splitIngredientName as beforeF1 } from '../fixtures/f1/ingredients_before_f1.ts';
 import { ROOT } from '../helpers/fixtures.ts';
 
@@ -59,13 +61,22 @@ test('controls unchanged: a current drug and a mineral product retrieve and clas
 });
 
 test('documented classification changes (reviewed by hand): kits and skin swabs ruled out; the IV infusion record ruled out by F2', () => {
-  const chg = row('chlorhexidine gluconate oral rinse').changed;
-  const toNa = chg.filter((c) => (c.after ?? '').startsWith('NOT_APPLICABLE')).map((c) => c.recall).sort();
   // D-0402..0405-2018: Sage Q.Care oral-care kits (toothbrushes, swabs, solutions); D-0570..0572-2022:
   // Prevantics chlorhexidine gluconate + isopropyl alcohol skin swabs. Before F1 the reader did not see
-  // "chlorhexidine" in these notices and kept them as possible matches.
-  assert.deepEqual(toNa, ['D-0402-2018', 'D-0403-2018', 'D-0404-2018', 'D-0405-2018', 'D-0570-2022', 'D-0571-2022', 'D-0572-2022']);
-  for (const c of chg.filter((x) => !(x.after ?? '').startsWith('NOT_APPLICABLE'))) {
+  // "chlorhexidine" in these notices and kept them as possible matches. Since S1-1 (multi-word
+  // ingredient names) the pre-F1 baseline reads "chlorhexidine gluconate" too, so these are ruled out on
+  // both sides and no longer appear as changes; their after-F1 classification is checked directly.
+  const chg = row('chlorhexidine gluconate oral rinse').changed;
+  const KITS = ['D-0402-2018', 'D-0403-2018', 'D-0404-2018', 'D-0405-2018', 'D-0570-2022', 'D-0571-2022', 'D-0572-2022'];
+  const ex = JSON.parse(readFileSync(join(ROOT, 'tests', 'fixtures', 'f1', 'exemplars.json'), 'utf8'))['chlorhexidine gluconate oral rinse'];
+  const after = identityFromProduct(directoryProductFrom(ex), ex.packaging?.[0]?.package_ndc ?? null, null);
+  const entries = JSON.parse(readFileSync(join(ROOT, 'tests', 'fixtures', 'f1', 'cassette.json'), 'utf8')).entries as Record<string, { bodyText: string }>;
+  const recs = Object.entries(entries).filter(([u]) => u.includes('enforcement') && u.includes('chlorhexidine')).flatMap(([, e]) => { try { return JSON.parse(e.bodyText).results ?? []; } catch { return []; } });
+  for (const id of KITS) {
+    const rec = recs.find((x: { recall_number: string }) => x.recall_number === id);
+    assert.equal(assessRecord(after, rec, ['ingredient_text']).classification, 'NOT_APPLICABLE', id);
+  }
+  for (const c of chg) {
     assert.ok((c.before ?? '').startsWith('POTENTIAL') && (c.after ?? '').startsWith('POTENTIAL'), c.recall);
     assert.doesNotMatch(c.after ?? '', /INGREDIENT_NOT_IN_TEXT/, 'the change is only that the ingredient is now read in the notice');
   }

@@ -61,6 +61,9 @@ const F1_SALT_WORDS = new Set(['bisulfate', 'oxalate', 'hydrobromide', 'hbr', 'h
  * "sodium phosphate", "calcium gluconate", "ferrous sulfate" and "potassium chloride" are distinct
  * RxNorm ingredients, never "sodium", "calcium", "ferrous" or "potassium".
  */
+/** Anion words that, after a mineral base, name a mineral compound ("sodium chloride"). */
+const MINERAL_ANIONS = new Set(['chloride', 'carbonate', 'bicarbonate', 'sulfate', 'citrate', 'oxide', 'hydroxide', 'phosphate', 'acetate', 'gluconate', 'lactate', 'iodide', 'fluoride', 'bromide']);
+
 const MINERAL_BASES = new Set([
   'sodium', 'potassium', 'calcium', 'magnesium', 'lithium', 'zinc', 'ferrous', 'ferric', 'iron', 'aluminum', 'aluminium',
   'copper', 'cupric', 'manganese', 'chromium', 'chromic', 'ammonium', 'silver', 'bismuth', 'strontium', 'barium', 'cobalt', 'selenium',
@@ -149,6 +152,23 @@ function tokenize(text: string): Tok[] {
   return out;
 }
 
+/** Join consecutive word tokens that spell one of `phrases` (each a list of lower-case words). */
+function joinPhrases(toks: Tok[], phrases: string[][]): Tok[] {
+  if (phrases.length === 0) return toks;
+  const out: Tok[] = [];
+  for (let i = 0; i < toks.length; ) {
+    const hit = phrases.find((p) => p.every((w, k) => { const t = toks[i + k]; return t !== undefined && t.kind === 'word' && t.w === w; }));
+    if (hit) {
+      out.push({ kind: 'word', w: hit.join(' ') });
+      i += hit.length;
+    } else {
+      out.push(toks[i] as Tok);
+      i += 1;
+    }
+  }
+  return out;
+}
+
 /**
  * Words that may follow (or precede) a connector without being an ingredient: dose forms,
  * release descriptors, compendial and packaging words. Lower case.
@@ -187,7 +207,15 @@ export function readIngredientsFromText(
 ): TextIngredientReading {
   const targets = new Set(identityIngredientNames.map((n) => n.toLowerCase()));
   const synonymOf = (w: string): string => aliases[w] ?? NAME_SYNONYMS[w] ?? w;
-  const toks = tokenize(text);
+  // S1-1: ingredient names and aliases of more than one word ("icosapent ethyl", "potassium
+  // chloride") are joined into one word token when every word appears in sequence, longest first.
+  // Only names of this identity (or their aliases) are joined, so "losartan potassium" is never read
+  // as part of "potassium chloride" unless "potassium chloride" itself is written.
+  const phrases = [...new Set([...targets, ...Object.keys(aliases).filter((a) => targets.has(aliases[a] as string))])]
+    .filter((p) => p.includes(' '))
+    .map((p) => p.split(/\s+/))
+    .sort((x, y) => y.length - x.length);
+  const toks = joinPhrases(tokenize(text), phrases);
   const found = new Set<string>();
   const partners = new Set<string>();
   const salts: Record<string, string | null> = {};
@@ -226,6 +254,10 @@ export function readIngredientsFromText(
     if (!t || t.kind !== 'word') return null;
     const w = synonymOf(t.w);
     if (targets.has(w)) return null;
+    // S1-1: a mineral compound after a connector ("... and Sodium Chloride") is a partner ingredient,
+    // although both of its words are also salt words.
+    const next = toks[i + 1];
+    if (MINERAL_BASES.has(w) && next?.kind === 'word' && (canonicalSalt(next.w) !== null || MINERAL_ANIONS.has(next.w))) return `${w} ${next.w}`;
     if (DESCRIPTOR_WORDS.has(w) || canonicalSalt(w) !== null || isHydrateWord(w)) return null;
     return w;
   };
