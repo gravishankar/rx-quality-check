@@ -184,6 +184,8 @@ export function requiredConfirmations(identity: MedicationIdentity, x: LabelExtr
     if (keySets.some((a, i) => keySets.slice(i + 1).some((b) => ![...a].some((k) => b.has(k))))) out.add('ndc');
   }
   if (identity.release === 'UNSPECIFIED') out.add('release');
+  // S1-3: a route read from the label (not FDA data) is used only once the patient confirms it.
+  if (identity.routeFromLabel) out.add('route');
   // A chosen or derived identity is always shown for confirmation as a whole.
   out.add('identity');
   return [...out].sort();

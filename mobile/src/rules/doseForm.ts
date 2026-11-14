@@ -94,6 +94,29 @@ export function formEvidenceFromText(text: string): TextFormEvidence {
 }
 
 /**
+ * Route words printed on a label's drug-name or form field (S1-3, OD-35). Whole words only. Oral:
+ * "ORAL", "BY MOUTH". Non-oral: injection and other administration routes. Both kinds → conflicting
+ * (no route is used). Nothing printed → no route (unknown). Directions text is never passed here.
+ */
+export function routeEvidenceFromText(text: string): { routes: string[]; conflicting: boolean } {
+  const u = ` ${text.toUpperCase().replace(/[^A-Z0-9]+/g, ' ')} `;
+  const oral = /\sORAL\s|\sBY MOUTH\s/.test(u);
+  const non: string[] = [];
+  if (/\s(INJECTION|INJECTABLE|INTRAVENOUS|IV|INTRAMUSCULAR|IM|SUBCUTANEOUS|INFUSION)\s/.test(u)) non.push('PARENTERAL');
+  if (/\s(TOPICAL|CREAM|OINTMENT|LOTION|GEL)\s/.test(u)) non.push('TOPICAL');
+  if (/\s(OPHTHALMIC|EYE)\s/.test(u)) non.push('OPHTHALMIC');
+  if (/\s(OTIC|EAR)\s/.test(u)) non.push('OTIC');
+  if (/\s(NASAL|INTRANASAL)\s/.test(u)) non.push('NASAL');
+  if (/\s(INHALATION|INHALER|NEBULIZER)\s/.test(u)) non.push('RESPIRATORY (INHALATION)');
+  if (/\s(RECTAL|SUPPOSITORY)\s/.test(u)) non.push('RECTAL');
+  if (/\s(VAGINAL)\s/.test(u)) non.push('VAGINAL');
+  if (oral && non.length > 0) return { routes: [], conflicting: true };
+  if (oral) return { routes: ['ORAL'], conflicting: false };
+  if (non.length > 1) return { routes: [], conflicting: true };
+  return { routes: non, conflicting: false };
+}
+
+/**
  * Compare an identity's release mechanism with release evidence from text.
  *  - SAME: explicitly the same.
  *  - COMPATIBLE: text silent and the identity is IR (generic text without a marker usually means IR,

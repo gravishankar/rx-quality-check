@@ -458,6 +458,8 @@ export function presentNotAssessed(decision: Exclude<ExclusionDecision, { decisi
   const kind: NotAssessedView['kind'] = blocked ? 'CONFIG_BLOCKED' : decision.decision;
   const c = blocked ? COPY.notAssessed.configBlocked : COPY.notAssessed[decision.decision];
   const explanation = 'explanation' in decision && decision.explanation ? [decision.explanation] : [];
+  if (decision.decision === 'NEEDS_CLARIFICATION' && decision.reason === 'ROUTE_UNKNOWN') explanation.push(COPY.notAssessed.routeUnknown);
+  if (decision.decision === 'NEEDS_CLARIFICATION' && decision.reason === 'ROUTE_CONFLICTING') explanation.push(COPY.notAssessed.routeConflicting);
   return {
     kind,
     tone: 'NEUTRAL',

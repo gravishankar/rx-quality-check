@@ -52,6 +52,8 @@ export interface ExclusionInput {
   doseForm: DoseFormFamily;
   /** Release mechanism; omitted or UNSPECIFIED when unknown. */
   release?: ReleaseMechanism;
+  /** The label printed conflicting route words (S1-3). */
+  routeConflict?: boolean;
 }
 
 type Ing = ExclusionInput['ingredients'][number];
@@ -162,6 +164,7 @@ function checkDrug(drug: CatalogDrug, cat: DrugCatalog, input: ExclusionInput, m
       }
     }
   }
+  if (input.routeConflict) return no('NEEDS_CLARIFICATION', 'ROUTE_CONFLICTING', input.doseForm);
   if (routes.length === 0 && !ORAL_FORMS.has(input.doseForm)) {
     // A liquid with no stated route could be oral or injectable; do not assume.
     return no('NEEDS_CLARIFICATION', 'ROUTE_UNKNOWN', input.doseForm);

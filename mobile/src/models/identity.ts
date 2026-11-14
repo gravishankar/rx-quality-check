@@ -132,4 +132,8 @@ export interface MedicationIdentity {
   sourceProductStatus?: 'NOT_APPLICABLE' | 'VERIFIED' | 'PARTIAL' | 'NOT_ESTABLISHED' | 'UNAVAILABLE' | 'NOT_CHECKED';
   /** User-confirmed lot, if any. Never transmitted. */
   lot: string | null;
+  /** The route came from words printed on the label (not FDA data); the patient must confirm it (S1-3). */
+  routeFromLabel?: boolean;
+  /** The label printed conflicting route words; no route is used (S1-3). */
+  routeConflict?: boolean;
 }

@@ -56,6 +56,7 @@ const CONFIRM_TEXT: Record<string, string> = {
   ndc: 'The NDC matches my label.',
   lot: COPY.confirm.lotConfirm,
   release: 'I answered the release-type question from my label.',
+  route: COPY.confirm.routeOral,
 };
 
 export type LotChoice = 'USE' | 'NOT_USED';

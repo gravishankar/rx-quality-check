@@ -123,6 +123,7 @@ export const COPY = {
     releaseER: 'Yes, extended release (ER, XR, XL, SR)',
     releaseDR: 'Yes, delayed release (DR, EC)',
     lotConfirm: 'I checked the lot number against my package',
+    routeOral: 'My label says this medicine is taken by mouth (oral).',
     noNdcTitle: 'Checking without an NDC',
     noNdc: [
       'Your label has no NDC we could use (the product number that identifies the exact manufacturer’s product). That is common on pharmacy labels.',
@@ -333,6 +334,10 @@ export const COPY = {
       headline: 'We need more information before we can continue.',
       body: 'We could not tell whether this medication is covered. No recall check was done.',
     },
+    routeUnknown:
+      'Your label does not say how this liquid is taken (for example “oral solution” or “by mouth”), and we will not assume it. If the label or bottle says “oral”, type the details again including that word, or enter the NDC. Your pharmacist can tell you.',
+    routeConflicting:
+      'Your label shows more than one way of taking this medicine (for example “oral” and “injection”), so we cannot tell which applies. Please check the label or ask your pharmacist, then enter the details again.',
     configBlocked: {
       headline: 'Recall checks are turned off in this build.',
       body: 'The app’s drug list or policy has not been approved for this build, so no recall check can be done.',

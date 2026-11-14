@@ -15,7 +15,7 @@ import type {
 } from '../models/identity.ts';
 import type { LookupOutcome } from '../models/lookup.ts';
 import type { OpenFdaEnvelope, OpenFdaNdcProduct } from '../models/openfda.ts';
-import { compareRelease, formEvidenceFromText, fromDirectoryDosageForm } from './doseForm.ts';
+import { compareRelease, formEvidenceFromText, fromDirectoryDosageForm, routeEvidenceFromText } from './doseForm.ts';
 import { readIngredientsFromText, splitIngredientName } from './ingredients.ts';
 import { packageKey, type NdcParseResult } from './ndc.ts';
 import { normalizeStrength, parsePrintedStrength, sameStrength, sameStrengthSet } from './strength.ts';
@@ -313,6 +313,10 @@ export function identityFromPrintedFields(
   }));
   const release: ReleaseMechanism = fe.release === 'CONFLICTING' ? 'UNSPECIFIED' : fe.release;
   const form = fe.forms[0] as DoseFormFamily;
+  // S1-3: route words printed on the name or form field. Tablets and capsules need none.
+  const re = routeEvidenceFromText(`${name} ${printed.doseForm ?? ''}`);
+  const routeNeeded = form !== 'TABLET' && form !== 'CAPSULE';
+  const routes = routeNeeded || re.routes.some((r) => r !== 'ORAL') ? re.routes : [];
   return {
     ok: true,
     identity: {
@@ -323,11 +327,13 @@ export function identityFromPrintedFields(
       ingredients,
       doseForm: form,
       release,
-      routes: [],
+      routes,
       productType: null,
       pharmClassEpc: [],
       relatedSourceProductNdcs: [],
       lot,
+      ...(routes.length > 0 ? { routeFromLabel: true } : {}),
+      ...(re.conflicting ? { routeConflict: true } : {}),
     },
   };
 }
